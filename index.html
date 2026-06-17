@@ -1,0 +1,2453 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>CEK 51 JUTA KERJA™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
+            color: #1e1e1e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        body.dark {
+            background: #121212;
+            color: #e0e0e0;
+        }
+        body.dark .app {
+            background: #1e1e1e;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+        body.dark .bottom-nav {
+            background: #1e1e1e;
+            border-top: 1px solid #2a2a2a;
+        }
+        body.dark .nav-item {
+            color: #888;
+        }
+        body.dark .nav-item.active {
+            color: #f5c842;
+        }
+        body.dark .card {
+            background: #2a2a2a;
+            border-color: #333;
+        }
+        body.dark .input-field {
+            background: #2a2a2a;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+        body.dark .input-field::placeholder {
+            color: #777;
+        }
+        body.dark .btn-primary {
+            background: #f5c842;
+            color: #1e1e1e;
+        }
+        body.dark .btn-primary:active {
+            background: #dbb12e;
+        }
+        body.dark .btn-outline {
+            border-color: #555;
+            color: #ccc;
+        }
+        body.dark .btn-outline:active {
+            background: #333;
+        }
+        body.dark .hasil-card {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+        body.dark .hasil-card .nama {
+            color: #f5c842;
+        }
+        body.dark .hasil-card .label {
+            color: #999;
+        }
+        body.dark .hasil-card .value {
+            color: #eee;
+        }
+        body.dark .klarfikasi-text {
+            color: #bbb;
+        }
+        body.dark .settings-row {
+            border-bottom-color: #333;
+        }
+        body.dark .toggle-track {
+            background: #444;
+        }
+        body.dark .toggle-track.active {
+            background: #f5c842;
+        }
+        body.dark .toggle-thumb {
+            background: #eee;
+        }
+        body.dark .about-text {
+            color: #bbb;
+        }
+        body.dark .sk-modal-content {
+            background: #1e1e1e;
+        }
+        body.dark .sk-modal-body {
+            background: #2a2a2a;
+            color: #e0e0e0;
+        }
+        body.dark .sk-modal-body .sk-text {
+            color: #e0e0e0;
+        }
+        body.dark .sk-modal-body .sk-text input,
+        body.dark .sk-modal-body .sk-text textarea {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+        body.dark .history-item {
+            border-bottom-color: #333;
+        }
+
+        .app {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 620px;
+            max-height: 95vh;
+            transition: background 0.2s;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            padding: 20px 18px 16px;
+            flex: 1;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            gap: 4px;
+        }
+        .page.active {
+            display: flex;
+        }
+
+        /* ===== LOGIN ===== */
+        #loginPage {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 500px;
+            padding: 24px;
+        }
+        .login-logo {
+            font-size: 64px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        .login-logo:active {
+            transform: scale(0.9);
+        }
+        .login-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+        .login-title span {
+            background: #f5c842;
+            padding: 0 6px;
+            border-radius: 8px;
+        }
+        .login-sub {
+            font-size: 14px;
+            font-weight: 500;
+            color: #888;
+            margin-bottom: 28px;
+        }
+        .login-form {
+            width: 100%;
+            max-width: 280px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            background: #fafafa;
+            transition: border 0.15s;
+            font-family: inherit;
+            outline: none;
+            color: #1e1e1e;
+        }
+        .input-field:focus {
+            border-color: #f5c842;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            background: #1e1e1e;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            font-family: inherit;
+            margin-top: 12px;
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+            background: #333;
+        }
+        .login-note {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 18px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* ===== HEADER ===== */
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+        .header-main .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .header-main .logo-text span {
+            background: #f5c842;
+            padding: 0 6px;
+            border-radius: 6px;
+        }
+        .header-main .user-greeting {
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: #f0f0f0;
+            padding: 5px 14px;
+            border-radius: 40px;
+        }
+        body.dark .header-main .user-greeting {
+            background: #2a2a2a;
+            color: #aaa;
+        }
+
+        /* ===== BERANDA ===== */
+        .beranda-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 16px 0;
+        }
+        .beranda-icon {
+            font-size: 64px;
+            line-height: 1;
+        }
+        .beranda-title {
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .beranda-desc {
+            font-size: 14px;
+            color: #777;
+            max-width: 280px;
+            font-weight: 400;
+        }
+        .btn-big {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 60px;
+            background: #1e1e1e;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            font-family: inherit;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .btn-big:active {
+            transform: scale(0.96);
+            background: #333;
+        }
+        .btn-big.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .loading-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 0;
+        }
+        .loading-overlay.active {
+            display: flex;
+        }
+        .loader-spinner {
+            width: 32px;
+            height: 32px;
+            border: 4px solid #eee;
+            border-top-color: #1e1e1e;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loading-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #888;
+            text-align: center;
+            min-height: 22px;
+        }
+
+        /* ===== HASIL CARD ===== */
+        .hasil-card {
+            background: #fafafa;
+            border-radius: 20px;
+            padding: 20px 18px;
+            border: 2px solid #eee;
+            margin-bottom: 16px;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.3s;
+            animation: hasilMuncul 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .hasil-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(245, 200, 66, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            animation: glowPulse 2s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+        .hasil-card .nama {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e1e1e;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .hasil-card .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .hasil-card .value {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 2px;
+            color: #1e1e1e;
+            word-break: break-word;
+            position: relative;
+            z-index: 1;
+        }
+        .hasil-card .value.kerjaan {
+            font-size: 24px;
+            color: #f5c842;
+            background: rgba(245, 200, 66, 0.12);
+            padding: 4px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .hasil-card .rarity {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 40px;
+            color: #fff;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+        .hasil-card .rarity-common {
+            background: #6c757d;
+        }
+        .hasil-card .rarity-rare {
+            background: #007bff;
+        }
+        .hasil-card .rarity-epic {
+            background: #9b59b6;
+        }
+        .hasil-card .rarity-legendary {
+            background: #f5c842;
+            color: #1e1e1e;
+        }
+        .hasil-card .rarity-mythic {
+            background: #ff6b6b;
+            color: #fff;
+            animation: mythicGlow 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes mythicGlow {
+            0% {
+                box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(255, 107, 107, 0.7);
+            }
+        }
+        @keyframes hasilMuncul {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .hasil-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .hasil-actions .btn-outline {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 14px;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            font-family: inherit;
+            color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .hasil-actions .btn-outline:active {
+            transform: scale(0.97);
+            background: #f0f0f0;
+        }
+        .hasil-actions .btn-outline.share {
+            border-color: #f5c842;
+            color: #1e1e1e;
+        }
+        .hasil-actions .btn-outline.sk-btn {
+            border-color: #1e1e1e;
+            background: #1e1e1e;
+            color: #fff;
+        }
+        .hasil-actions .btn-outline.sk-btn:active {
+            background: #333;
+        }
+        body.dark .hasil-actions .btn-outline.sk-btn {
+            border-color: #f5c842;
+            background: #f5c842;
+            color: #1e1e1e;
+        }
+
+        /* ===== HISTORY ===== */
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .history-item .h-job {
+            font-weight: 600;
+        }
+        .history-item .h-rarity {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            color: #fff;
+        }
+        .history-item .h-date {
+            font-size: 11px;
+            color: #aaa;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ===== KOLEKSI ===== */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .collection-card {
+            background: #f8f8f8;
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: center;
+            border: 2px solid #eee;
+            transition: all 0.2s;
+        }
+        body.dark .collection-card {
+            background: #252525;
+            border-color: #333;
+        }
+        .collection-card .c-rarity {
+            font-size: 20px;
+        }
+        .collection-card .c-count {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+        .collection-card .c-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+        }
+        .collection-card .c-jobs {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+            max-height: 40px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== STATISTIK ===== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .stat-card {
+            background: #f8f8f8;
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        body.dark .stat-card {
+            background: #252525;
+            border-color: #333;
+        }
+        .stat-card .s-number {
+            font-size: 26px;
+            font-weight: 800;
+            color: #f5c842;
+        }
+        .stat-card .s-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .stat-card .s-sub {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .daily-job-box {
+            background: #f8f8f8;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 10px;
+            border-left: 4px solid #f5c842;
+        }
+        body.dark .daily-job-box {
+            background: #252525;
+        }
+        .daily-job-box .dj-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .daily-job-box .dj-job {
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        /* ===== HALL OF FAME ===== */
+        .hof-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        body.dark .hof-item {
+            border-bottom-color: #333;
+        }
+        .hof-item .hof-rank {
+            font-weight: 800;
+            color: #f5c842;
+            min-width: 28px;
+        }
+        .hof-item .hof-job {
+            font-weight: 600;
+            flex: 1;
+        }
+        .hof-item .hof-reason {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* ===== KLARIFIKASI ===== */
+        .klarfikasi-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+            font-weight: 400;
+            margin-top: 6px;
+        }
+        .klarfikasi-text strong {
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+        .klarfikasi-text .warning {
+            color: #d43f3f;
+            font-weight: 700;
+        }
+
+        /* ===== SETTINGS ===== */
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+        .settings-label {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .settings-label small {
+            font-weight: 400;
+            color: #999;
+            font-size: 12px;
+        }
+        .toggle-track {
+            width: 46px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .toggle-track.active {
+            background: #1e1e1e;
+        }
+        .toggle-thumb {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+        .toggle-track.active .toggle-thumb {
+            transform: translateX(20px);
+        }
+        .settings-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #d43f3f;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-family: inherit;
+            transition: background 0.15s;
+        }
+        .settings-btn:active {
+            background: rgba(212, 63, 63, 0.08);
+        }
+        .settings-btn.green {
+            color: #28a745;
+        }
+        .settings-btn.green:active {
+            background: rgba(40, 167, 69, 0.08);
+        }
+        .about-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+        .about-text .version {
+            font-weight: 600;
+            color: #1e1e1e;
+        }
+
+        /* ===== SK MODAL ===== */
+        .sk-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+        .sk-overlay.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .sk-modal-content {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .sk-modal-header {
+            padding: 16px 20px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            background: #fafafa;
+        }
+        body.dark .sk-modal-header {
+            background: #252525;
+            border-bottom-color: #333;
+        }
+        .sk-modal-header h3 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .sk-modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            padding: 0 4px;
+            font-family: inherit;
+        }
+        .sk-modal-close:hover {
+            color: #333;
+        }
+
+        .sk-modal-body {
+            padding: 20px 24px 24px;
+            overflow-y: auto;
+            flex: 1;
+            background: #fcfcfc;
+        }
+        body.dark .sk-modal-body {
+            background: #1a1a1a;
+        }
+
+        /* SK Template */
+        .sk-template {
+            background: #fff;
+            padding: 28px 24px;
+            border-radius: 12px;
+            border: 2px solid #1e1e1e;
+            position: relative;
+            font-family: 'Times New Roman', 'Inter', serif;
+            min-height: 400px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+        body.dark .sk-template {
+            background: #2a2a2a;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .sk-template .sk-emblem {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+        .sk-template .sk-header {
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #1e1e1e;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        body.dark .sk-template .sk-header {
+            border-bottom-color: #555;
+        }
+        .sk-template .sk-number {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        body.dark .sk-template .sk-number {
+            color: #aaa;
+        }
+        .sk-template .sk-body-text {
+            font-size: 15px;
+            line-height: 1.8;
+            font-family: 'Times New Roman', 'Inter', serif;
+        }
+        .sk-template .sk-body-text .sk-menetapkan {
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .sk-template .sk-body-text .sk-nama {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e1e1e;
+            margin: 4px 0;
+            font-family: 'Inter', sans-serif;
+        }
+        body.dark .sk-template .sk-body-text .sk-nama {
+            color: #f5c842;
+        }
+        .sk-template .sk-body-text .sk-jabatan {
+            font-size: 22px;
+            font-weight: 900;
+            color: #1e1e1e;
+            margin: 2px 0 6px;
+            font-family: 'Inter', sans-serif;
+            background: rgba(245, 200, 66, 0.15);
+            padding: 2px 10px;
+            display: inline-block;
+            border-radius: 4px;
+        }
+        body.dark .sk-template .sk-body-text .sk-jabatan {
+            color: #f5c842;
+        }
+        .sk-template .sk-body-text .sk-deskripsi {
+            font-style: italic;
+            color: #555;
+            margin: 4px 0 8px;
+            font-size: 14px;
+        }
+        body.dark .sk-template .sk-body-text .sk-deskripsi {
+            color: #aaa;
+        }
+        .sk-template .sk-footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+            text-align: right;
+            font-size: 13px;
+            color: #666;
+        }
+        body.dark .sk-template .sk-footer {
+            border-top-color: #444;
+            color: #999;
+        }
+        .sk-template .sk-footer .sk-tanggal {
+            font-weight: 600;
+        }
+        .sk-template .sk-footer .sk-ttd {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .sk-template .sk-footer .sk-ttd .sk-nama-ttd {
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 4px;
+        }
+        .sk-template .sk-watermark {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 10px;
+            color: #ccc;
+            opacity: 0.4;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 1px;
+        }
+        body.dark .sk-template .sk-watermark {
+            color: #555;
+        }
+
+        .sk-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .sk-actions .btn-outline {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 16px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            font-family: inherit;
+            color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .sk-actions .btn-outline:active {
+            transform: scale(0.97);
+            background: #f0f0f0;
+        }
+        .sk-actions .btn-outline.print {
+            background: #1e1e1e;
+            color: #fff;
+            border-color: #1e1e1e;
+        }
+        .sk-actions .btn-outline.print:active {
+            background: #333;
+        }
+        body.dark .sk-actions .btn-outline.print {
+            background: #f5c842;
+            color: #1e1e1e;
+            border-color: #f5c842;
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            display: flex;
+            background: #ffffff;
+            border-top: 1px solid #eee;
+            padding: 6px 8px 10px;
+            justify-content: space-around;
+            flex-shrink: 0;
+            transition: background 0.2s, border-color 0.2s;
+            gap: 2px;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            font-size: 10px;
+            font-weight: 500;
+            color: #aaa;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 40px;
+            transition: color 0.15s, background 0.15s;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            text-decoration: none;
+            min-width: 44px;
+        }
+        .nav-item .nav-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+        .nav-item.active {
+            color: #1e1e1e;
+            font-weight: 700;
+        }
+        body.dark .nav-item.active {
+            color: #f5c842;
+        }
+
+        /* ===== UTILITY ===== */
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex-1 {
+            flex: 1;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+
+        .page::-webkit-scrollbar {
+            width: 4px;
+        }
+        .page::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .page::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+        body.dark .page::-webkit-scrollbar-thumb {
+            background: #444;
+        }
+
+        @media (max-width: 460px) {
+            .app {
+                border-radius: 20px;
+                max-height: 98vh;
+            }
+            .page {
+                padding: 14px 14px 10px;
+            }
+            .login-title {
+                font-size: 24px;
+            }
+            .btn-big {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+            .hasil-card .value.kerjaan {
+                font-size: 20px;
+            }
+            .collection-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .sk-template {
+                padding: 20px 16px;
+            }
+            .sk-template .sk-body-text {
+                font-size: 14px;
+            }
+            .sk-template .sk-body-text .sk-jabatan {
+                font-size: 18px;
+            }
+            .nav-item .nav-icon {
+                font-size: 18px;
+            }
+            .nav-item {
+                font-size: 9px;
+                min-width: 36px;
+                padding: 3px 6px;
+            }
+            .hasil-actions .btn-outline {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+            .sk-modal-body {
+                padding: 14px 16px 18px;
+            }
+        }
+        @media (max-width: 380px) {
+            .login-title {
+                font-size: 20px;
+            }
+            .beranda-icon {
+                font-size: 48px;
+            }
+            .btn-big {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            .hasil-card .value.kerjaan {
+                font-size: 17px;
+            }
+            .collection-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .sk-template .sk-body-text .sk-jabatan {
+                font-size: 16px;
+            }
+        }
+
+        .page {
+            animation: fadeUp 0.2s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* print styles for SK */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .sk-overlay,
+            .sk-overlay * {
+                visibility: visible;
+            }
+            .sk-overlay {
+                position: fixed;
+                inset: 0;
+                background: white;
+                padding: 20px;
+                backdrop-filter: none;
+            }
+            .sk-modal-content {
+                box-shadow: none;
+                border: none;
+                max-height: none;
+            }
+            .sk-modal-header,
+            .sk-actions,
+            .sk-modal-close {
+                display: none !important;
+            }
+            .sk-modal-body {
+                padding: 0;
+                background: white;
+            }
+            .sk-template {
+                border: 1px solid #000;
+                box-shadow: none;
+                min-height: auto;
+            }
+            .sk-watermark {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app" id="app">
+
+        <!-- ===== LOGIN ===== -->
+        <div class="page active" id="loginPage">
+            <div class="login-logo" id="loginLogo">💼</div>
+            <div class="login-title">CEK <span>51 JUTA</span> KERJA™</div>
+            <div class="login-sub">Temukan pekerjaan yang tidak pernah dibutuhkan</div>
+            <div class="login-form">
+                <input type="text" class="input-field" id="nameInput" placeholder="Masukkan nama Anda" autofocus />
+                <button class="btn-primary" id="loginBtn">MASUK</button>
+                <div class="login-note">
+                    Kami tidak membutuhkan email.<br />
+                    Kami bahkan tidak tahu harus mengirim email apa.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BERANDA ===== -->
+        <div class="page" id="berandaPage">
+            <div class="header-main">
+                <div class="logo-text" id="logoText">💼 CEK <span>51 JUTA</span></div>
+                <div class="user-greeting" id="greetingName">👤 </div>
+            </div>
+            <div class="beranda-center" id="berandaContent">
+                <div class="beranda-icon">🔍</div>
+                <div class="beranda-title">Cari Kerjaanmu</div>
+                <div class="beranda-desc">Database 51 juta pekerjaan absurd.<br />Tidak satu pun dibutuhkan.</div>
+                <button class="btn-big" id="cariBtn">CARI KERJAAN SAYA</button>
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loader-spinner"></div>
+                    <div class="loading-text" id="loadingText">Memeriksa database 51 juta pekerjaan...</div>
+                </div>
+            </div>
+            <div id="hasilContainer" style="display:none; margin-top: 6px;"></div>
+        </div>
+
+        <!-- ===== RIWAYAT ===== -->
+        <div class="page" id="riwayatPage">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">📜 Riwayat</h2>
+            <div id="historyList">
+                <div class="empty-state">Belum ada riwayat. Cari kerjaan dulu!</div>
+            </div>
+        </div>
+
+        <!-- ===== KOLEKSI ===== -->
+        <div class="page" id="koleksiPage">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 2px;">🏆 Koleksi Langka</h2>
+            <div style="font-size:13px; color:#888; margin-bottom:6px;">⭐ Kerjaan dengan rarity spesial yang pernah kamu dapat</div>
+            <div class="collection-grid" id="collectionGrid">
+                <div class="collection-card">
+                    <div class="c-rarity">🌟</div>
+                    <div class="c-count" id="rareCount">0</div>
+                    <div class="c-label">Langka</div>
+                    <div class="c-jobs" id="rareJobs">-</div>
+                </div>
+                <div class="collection-card">
+                    <div class="c-rarity">✨</div>
+                    <div class="c-count" id="epicCount">0</div>
+                    <div class="c-label">Epic</div>
+                    <div class="c-jobs" id="epicJobs">-</div>
+                </div>
+                <div class="collection-card">
+                    <div class="c-rarity">👑</div>
+                    <div class="c-count" id="legendaryCount">0</div>
+                    <div class="c-label">Legendaris</div>
+                    <div class="c-jobs" id="legendaryJobs">-</div>
+                </div>
+                <div class="collection-card" style="border-color:#ff6b6b;">
+                    <div class="c-rarity">💀</div>
+                    <div class="c-count" id="mythicCount">0</div>
+                    <div class="c-label">Tidak Masuk Akal</div>
+                    <div class="c-jobs" id="mythicJobs">-</div>
+                </div>
+            </div>
+            <div style="margin-top:12px;">
+                <h3 style="font-size:16px; font-weight:700;">📜 Hall of Fame</h3>
+                <div style="font-size:13px; color:#888; margin-bottom:4px;">Kerjaan paling absurd sepanjang masa</div>
+                <div id="hallOfFame"></div>
+            </div>
+        </div>
+
+        <!-- ===== STATISTIK ===== -->
+        <div class="page" id="statistikPage">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 2px;">📊 Statistik Tidak Penting</h2>
+            <div style="font-size:13px; color:#888; margin-bottom:6px;">Data yang tidak berguna tapi lucu</div>
+            <div class="stat-grid" id="statGrid">
+                <div class="stat-card">
+                    <div class="s-number" id="totalCek">0</div>
+                    <div class="s-label">Total Kerjaan Dicek</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-number" id="unikCount">0</div>
+                    <div class="s-label">Kerjaan Unik Ditemukan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-number" id="rareTotal">0</div>
+                    <div class="s-label">⭐ Langka Ditemukan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-number" id="epicTotal">0</div>
+                    <div class="s-label">✨ Epic Ditemukan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-number" id="legendaryTotal">0</div>
+                    <div class="s-label">👑 Legendaris Ditemukan</div>
+                </div>
+                <div class="stat-card" style="border-color:#ff6b6b;">
+                    <div class="s-number" id="mythicTotal">0</div>
+                    <div class="s-label">💀 Tidak Masuk Akal</div>
+                </div>
+            </div>
+            <div style="margin-top:12px;">
+                <div class="daily-job-box">
+                    <div class="dj-label">🎲 Kerjaan Nasional Hari Ini</div>
+                    <div class="dj-job" id="dailyJob">-</div>
+                    <div style="font-size:12px; color:#888; margin-top:4px;" id="dailyJobDesc">-</div>
+                </div>
+            </div>
+            <div style="margin-top:8px; text-align:center; font-size:13px; color:#aaa; padding:8px 0;">
+                Manfaat Aplikasi: <strong id="manfaatText">Belum Ditemukan</strong> 😭
+            </div>
+        </div>
+
+        <!-- ===== KLARIFIKASI ===== -->
+        <div class="page" id="klarifikasiPage">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">📄 Klarifikasi</h2>
+            <div class="klarfikasi-text">
+                <p><strong>Aplikasi ini:</strong></p>
+                <p>❌ Tidak mencari pekerjaan sungguhan<br />
+                    ❌ Tidak membuka lowongan<br />
+                    ❌ Tidak bekerja sama dengan HRD<br />
+                    ❌ Tidak membantu karier</p>
+                <p style="margin-top: 10px;">Aplikasi ini hanya memberikan pekerjaan absurd secara acak untuk hiburan.</p>
+                <p style="margin-top: 10px;"><span class="warning">⚠️ Jika Anda mendapatkan pekerjaan:</span><br />
+                    <strong>"Menteri Es Teh Nasional"</strong><br />
+                    Mohon jangan mendatangi kantor pemerintahan terdekat.
+                </p>
+                <p style="margin-top: 14px; font-size: 13px; color: #888;">— Hari Senin App</p>
+                <p style="margin-top: 8px; font-size: 12px; color: #aaa;">💼 CEK 51 JUTA KERJA™ v2.0</p>
+            </div>
+        </div>
+
+        <!-- ===== SETTINGS ===== -->
+        <div class="page" id="settingsPage">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">⚙️ Pengaturan</h2>
+            <div style="margin-top: 4px;">
+                <div class="settings-row">
+                    <span class="settings-label">🌙 Tema Gelap</span>
+                    <div class="toggle-track" id="themeToggle">
+                        <div class="toggle-thumb"></div>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">✨ Animasi <small>(ON)</small></span>
+                    <div style="opacity:0.4; font-size:14px;">✅</div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">🔊 Efek Suara <small>(OFF)</small></span>
+                    <div style="opacity:0.4; font-size:14px;">⏸</div>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">🔄 Reset Riwayat</span>
+                    <button class="settings-btn" id="resetHistoryBtn">Reset</button>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">🔄 Reset Nama</span>
+                    <button class="settings-btn" id="resetNameBtn">Reset</button>
+                </div>
+                <div class="settings-row" style="border-bottom: none; padding-bottom: 6px;">
+                    <span class="settings-label">📌 Tentang Aplikasi</span>
+                </div>
+                <div class="about-text">
+                    <span class="version">CEK 51 JUTA KERJA™</span><br />
+                    Versi 2.0<br />
+                    Dibuat oleh Hari Senin App.<br />
+                    Jumlah Kerjaan: <strong>120+</strong><br />
+                    Jumlah Manfaat: <strong>Belum ditemukan.</strong><br /><br />
+                    <span style="font-size:12px; color:#999;">"51 Juta Kerjaan. Tidak Satu Pun Dibutuhkan." 💼🗿</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BOTTOM NAV ===== -->
+        <div class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-page="berandaPage">
+                <span class="nav-icon">🏠</span>
+                <span>Beranda</span>
+            </button>
+            <button class="nav-item" data-page="riwayatPage">
+                <span class="nav-icon">📜</span>
+                <span>Riwayat</span>
+            </button>
+            <button class="nav-item" data-page="koleksiPage">
+                <span class="nav-icon">🏆</span>
+                <span>Koleksi</span>
+            </button>
+            <button class="nav-item" data-page="statistikPage">
+                <span class="nav-icon">📊</span>
+                <span>Statistik</span>
+            </button>
+            <button class="nav-item" data-page="klarifikasiPage">
+                <span class="nav-icon">📄</span>
+                <span>Info</span>
+            </button>
+        </div>
+
+        <!-- ===== EXTRA: Settings page access via hidden (tap logo) ===== -->
+        <!-- Settings will be accessible from the "Info" page bottom nav now -->
+
+    </div>
+
+    <!-- ===== SK MODAL ===== -->
+    <div class="sk-overlay" id="skOverlay">
+        <div class="sk-modal-content">
+            <div class="sk-modal-header">
+                <h3>📜 SURAT KEPUTUSAN</h3>
+                <button class="sk-modal-close" id="skClose">&times;</button>
+            </div>
+            <div class="sk-modal-body">
+                <div class="sk-template" id="skTemplate">
+                    <div class="sk-emblem">🦅</div>
+                    <div class="sk-header">SURAT KEPUTUSAN</div>
+                    <div class="sk-number" id="skNumber">SK-51JT-2026-001</div>
+                    <div class="sk-body-text">
+                        <div class="sk-menetapkan">Menetapkan:</div>
+                        <div class="sk-nama" id="skNama">Habibi</div>
+                        <div style="font-size:14px; margin:2px 0;">Sebagai:</div>
+                        <div class="sk-jabatan" id="skJabatan">Menteri Uang Kembalian Nasional</div>
+                        <div class="sk-deskripsi" id="skDeskripsi">Mengawasi hilangnya uang receh setelah transaksi.</div>
+                        <div style="margin-top:8px; font-size:14px;">
+                            <strong>Instansi:</strong> <span id="skInstansi">Kementerian Recehan RI</span>
+                        </div>
+                        <div style="font-size:14px;">
+                            <strong>Gaji:</strong> <span id="skGaji">2 Es Teh, 1 Terima Kasih</span>
+                        </div>
+                        <div style="font-size:13px; color:#888; margin-top:6px;">
+                            ⭐ Kelangkaan: <span id="skRarity">EPIC</span>
+                        </div>
+                    </div>
+                    <div class="sk-footer">
+                        <div class="sk-tanggal" id="skTanggal">Ditetapkan di Jakarta, 17 Juni 2026</div>
+                        <div class="sk-ttd">
+                            <div>Menteri Urusan Tidak Perlu</div>
+                            <div class="sk-nama-ttd">___________________</div>
+                            <div style="font-size:12px; color:#999;">(tanda tangan basah)</div>
+                        </div>
+                    </div>
+                    <div class="sk-watermark">CEK 51 JUTA KERJA™</div>
+                </div>
+                <div class="sk-actions">
+                    <button class="btn-outline" id="skEditBtn">✏️ Edit Teks</button>
+                    <button class="btn-outline print" id="skPrintBtn">🖨️ Cetak / PDF</button>
+                    <button class="btn-outline" id="skCloseBtn">Tutup</button>
+                </div>
+                <div id="skEditArea" style="display:none; margin-top:12px;">
+                    <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Edit SK:</div>
+                    <input type="text" id="skEditNama" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px;" placeholder="Nama" />
+                    <input type="text" id="skEditJabatan" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px;" placeholder="Jabatan" />
+                    <textarea id="skEditDeskripsi" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px; min-height:50px; resize:vertical;" placeholder="Deskripsi"></textarea>
+                    <input type="text" id="skEditInstansi" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px;" placeholder="Instansi" />
+                    <input type="text" id="skEditGaji" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px;" placeholder="Gaji" />
+                    <input type="text" id="skEditRarity" class="input-field" style="font-size:14px; padding:10px 14px; margin-bottom:6px;" placeholder="Rarity" />
+                    <button class="btn-primary" id="skApplyEdit" style="font-size:14px; padding:10px;">Terapkan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ================================================================
+            //  DATABASE 120+ KERJAAN ABSURD
+            // ================================================================
+            const KERJAAN_DB = [
+                { nama: "Menteri Uang Kembalian Nasional", instansi: "Kementerian Recehan RI", gaji: "2 Es Teh, 1 Terima Kasih",
+                    deskripsi: "Mengawasi hilangnya uang receh setelah transaksi.", rarity: "EPIC" },
+                { nama: "Direktur Rebahan Nasional", instansi: "Kementerian Produktivitas Malam",
+                    gaji: "3 Voucher WiFi", deskripsi: "Mengkoordinasi aktivitas rebahan di seluruh nusantara.",
+                    rarity: "RARE" },
+                { nama: "Inspektur Charger Hilang", instansi: "Badan Pengawas Kabel", gaji: "1 Powerbank Pinjaman",
+                    deskripsi: "Mencari charger yang hilang di kantor dan rumah.", rarity: "COMMON" },
+                { nama: "Pengawas WiFi Tetangga", instansi: "Kementerian Sinyal", gaji: "Password WiFi Gratis",
+                    deskripsi: "Memantau kekuatan sinyal WiFi tetangga.", rarity: "COMMON" },
+                { nama: "Operator Tombol Lewati Iklan", instansi: "Dinas Skip Iklan", gaji: "3 Detik Waktu",
+                    deskripsi: "Mengoperasikan tombol 'Skip' pada iklan YouTube.", rarity: "RARE" },
+                { nama: "Kepala Badan Screenshot Lucu", instansi: "Kementerian Meme", gaji: "1 Like",
+                    deskripsi: "Mengambil screenshot momen lucu untuk dokumentasi.", rarity: "EPIC" },
+                { nama: "Direktur Scroll Sampai Jam 2 Pagi", instansi: "Kementerian Scroll Malam",
+                    gaji: "3 Voucher WiFi", deskripsi: "Memimpin aktivitas scrolling di tengah malam.",
+                    rarity: "LEGENDARY" },
+                { nama: "Menteri Nanti Aja", instansi: "Kementerian Penundaan", gaji: "1 Besok",
+                    deskripsi: "Menunda semua pekerjaan dengan alasan klasik.", rarity: "RARE" },
+                { nama: "Auditor Tab Browser", instansi: "Badan Pengawas Tab", gaji: "1 Tab Baru",
+                    deskripsi: "Mengaudit jumlah tab yang terbuka di browser.", rarity: "COMMON" },
+                { nama: "Penjaga Tombol Lift Lantai 3", instansi: "Dinas Lift", gaji: "1 Tombol",
+                    deskripsi: "Menjaga agar tombol lantai 3 tetap berfungsi.", rarity: "COMMON" },
+                { nama: "Operator Lampu Kulkas", instansi: "Kementerian Pendingin", gaji: "1 Gelas Es",
+                    deskripsi: "Mengoperasikan lampu di dalam kulkas.", rarity: "COMMON" },
+                { nama: "Pengawas Grup WA Sepi", instansi: "Badan Pengawas Grup", gaji: "1 Stiker",
+                    deskripsi: "Mengawasi grup WhatsApp yang tidak ada aktivitas.", rarity: "RARE" },
+                { nama: "Direktur Mager Internasional", instansi: "Kementerian Malas", gaji: "1 Hari Libur",
+                    deskripsi: "Memimpin gerakan malas di seluruh dunia.", rarity: "EPIC" },
+                { nama: "Menteri Lupa Password", instansi: "Kementerian Lupa", gaji: "1 Reset",
+                    deskripsi: "Membantu orang lupa password dengan profesional.", rarity: "RARE" },
+                { nama: "Inspektur Pulpen Hilang", instansi: "Badan Pengawas Alat Tulis", gaji: "1 Pulpen",
+                    deskripsi: "Mencari pulpen yang hilang di meja kerja.", rarity: "COMMON" },
+                { nama: "Penjaga Kursi Kosong", instansi: "Dinas Kursi", gaji: "1 Duduk",
+                    deskripsi: "Menjaga agar kursi kosong tetap kosong.", rarity: "COMMON" },
+                { nama: "Kepala Departemen Bingung", instansi: "Kementerian Kebingungan", gaji: "1 Tanda Tanya",
+                    deskripsi: "Memimpin tim yang selalu bingung.", rarity: "RARE" },
+                { nama: "Operator Kipas Angin Masjid", instansi: "Dinas Kipas", gaji: "1 Angin",
+                    deskripsi: "Mengoperasikan kipas angin di masjid.", rarity: "COMMON" },
+                { nama: "Direktur Nunggu Diskon", instansi: "Kementerian Diskon", gaji: "1 Voucher",
+                    deskripsi: "Menunggu diskon dengan kesabaran tingkat dewa.", rarity: "EPIC" },
+                { nama: "Menteri Es Teh Nasional", instansi: "Kementerian Es Teh", gaji: "1 Gelas Es Teh",
+                    deskripsi: "Mengawasi kualitas es teh di seluruh negeri.", rarity: "LEGENDARY" },
+                { nama: "Pengawas Komentar Pertama", instansi: "Badan Komentar", gaji: "1 Like",
+                    deskripsi: "Menjadi komentator pertama di setiap unggahan.", rarity: "RARE" },
+                { nama: "Auditor Meme Harian", instansi: "Kementerian Meme", gaji: "1 Share",
+                    deskripsi: "Mengaudit kualitas meme yang beredar.", rarity: "COMMON" },
+                { nama: "Penjaga Link Rusak", instansi: "Dinas Link", gaji: "1 404",
+                    deskripsi: "Menjaga link yang sudah rusak agar tetap tidak bisa diakses.", rarity: "COMMON" },
+                { nama: "Operator Loading Screen", instansi: "Kementerian Loading", gaji: "1 Spinner",
+                    deskripsi: "Mengoperasikan layar loading dengan penuh dedikasi.", rarity: "RARE" },
+                { nama: "Menteri Notifikasi Tidak Penting", instansi: "Kementerian Notifikasi", gaji: "1 Bunyi",
+                    deskripsi: "Mengirim notifikasi yang tidak penting.", rarity: "RARE" },
+                { nama: "Direktur Overthinking", instansi: "Kementerian Overthinking", gaji: "1 Kecemasan",
+                    deskripsi: "Memimpin tim yang selalu berpikir berlebihan.", rarity: "EPIC" },
+                { nama: "Kepala Bagian Bentar Dulu", instansi: "Kementerian Penundaan", gaji: "1 Nanti",
+                    deskripsi: "Menunda semua keputusan dengan alasan 'bentar dulu'.", rarity: "RARE" },
+                { nama: "Pengawas Alasan Telat", instansi: "Badan Alasan", gaji: "1 Maaf",
+                    deskripsi: "Mengawasi alasan-alasan telat yang masuk.", rarity: "COMMON" },
+                { nama: "Operator Tombol Refresh", instansi: "Dinas Refresh", gaji: "1 Segar",
+                    deskripsi: "Mengoperasikan tombol refresh pada browser.", rarity: "COMMON" },
+                { nama: "Menteri Scroll Tanpa Tujuan", instansi: "Kementerian Scroll", gaji: "1 Scroll",
+                    deskripsi: "Memimpin aktivitas scrolling tanpa tujuan.", rarity: "RARE" },
+                { nama: "Direktur Tab Belum Ditutup", instansi: "Kementerian Tab", gaji: "1 Tab",
+                    deskripsi: "Mengelola tab yang belum ditutup di browser.", rarity: "RARE" },
+                { nama: "Pengawas Charger 12 Persen", instansi: "Badan Charger", gaji: "1 Kabel",
+                    deskripsi: "Mengawasi charger yang tersisa 12 persen.", rarity: "COMMON" },
+                { nama: "Operator Bangun Siang", instansi: "Dinas Bangun", gaji: "1 Alarm",
+                    deskripsi: "Mengoperasikan jam bangun siang.", rarity: "COMMON" },
+                { nama: "Menteri Yaudah Lah", instansi: "Kementerian Pasrah", gaji: "1 Santai",
+                    deskripsi: "Memimpin sikap pasrah terhadap semua hal.", rarity: "RARE" },
+                { nama: "Direktur Nunggu Gajian", instansi: "Kementerian Gajian", gaji: "1 Gaji",
+                    deskripsi: "Menunggu gajian dengan sabar.", rarity: "EPIC" },
+                { nama: "Auditor Dompet Kosong", instansi: "Badan Dompet", gaji: "1 Receh",
+                    deskripsi: "Mengaudit isi dompet yang kosong.", rarity: "COMMON" },
+                { nama: "Penjaga Kalender Lama", instansi: "Dinas Kalender", gaji: "1 Tanggal",
+                    deskripsi: "Menjaga kalender tahun lalu.", rarity: "COMMON" },
+                { nama: "Kepala Bagian Niat Besok", instansi: "Kementerian Niat", gaji: "1 Besok",
+                    deskripsi: "Memimpin tim yang selalu berniat besok.", rarity: "RARE" },
+                { nama: "Operator Reminder Diabaikan", instansi: "Dinas Reminder", gaji: "1 Notifikasi",
+                    deskripsi: "Mengoperasikan reminder yang selalu diabaikan.", rarity: "COMMON" },
+                { nama: "Menteri Harapan Tipis", instansi: "Kementerian Harapan", gaji: "1 Asa",
+                    deskripsi: "Memimpin harapan yang tipis-tipis.", rarity: "EPIC" },
+                { nama: "Direktur Sigma Nasional", instansi: "Kementerian Sigma", gaji: "1 Sigma",
+                    deskripsi: "Memimpin gerakan sigma di seluruh Indonesia.", rarity: "LEGENDARY" },
+                { nama: "Pengawas Aura Positif", instansi: "Badan Aura", gaji: "1 Energi",
+                    deskripsi: "Mengawasi aura positif di sekitar.", rarity: "RARE" },
+                { nama: "Menteri Ohio Raya", instansi: "Kementerian Ohio", gaji: "1 Skibidi",
+                    deskripsi: "Memimpin urusan Ohio di Indonesia.", rarity: "EPIC" },
+                { nama: "Direktur Rizz Cadangan", instansi: "Kementerian Rizz", gaji: "1 Rizz",
+                    deskripsi: "Menyimpan rizz cadangan untuk situasi darurat.", rarity: "RARE" },
+                { nama: "Operator Fanum Tax", instansi: "Dinas Fanum", gaji: "1 Tax",
+                    deskripsi: "Mengoperasikan pajak fanum.", rarity: "COMMON" },
+                { nama: "Penjaga Gudang Gyatt", instansi: "Dinas Gyatt", gaji: "1 Gyatt",
+                    deskripsi: "Menjaga gudang gyatt.", rarity: "COMMON" },
+                { nama: "Menteri Skibidi Logistik", instansi: "Kementerian Skibidi", gaji: "1 Skibidi",
+                    deskripsi: "Mengatur logistik skibidi.", rarity: "RARE" },
+                { nama: "Direktur Brainrot Nusantara", instansi: "Kementerian Brainrot", gaji: "1 Brainrot",
+                    deskripsi: "Memimpin brainrot di Nusantara.", rarity: "EPIC" },
+                { nama: "Pengawas Mewing Permanen", instansi: "Badan Mewing", gaji: "1 Mew",
+                    deskripsi: "Mengawasi mewing permanen.", rarity: "COMMON" },
+                { nama: "Auditor Tingkat Sigma", instansi: "Badan Sigma", gaji: "1 Sigma",
+                    deskripsi: "Mengaudit tingkat sigma setiap orang.", rarity: "RARE" },
+                { nama: "Menteri Push Rank Besok", instansi: "Kementerian Push Rank", gaji: "1 Rank",
+                    deskripsi: "Memimpin push rank besok.", rarity: "EPIC" },
+                { nama: "Direktur AFK Nasional", instansi: "Kementerian AFK", gaji: "1 AFK",
+                    deskripsi: "Memimpin gerakan AFK di seluruh negeri.", rarity: "RARE" },
+                { nama: "Pengawas Rage Quit", instansi: "Badan Rage", gaji: "1 Quit",
+                    deskripsi: "Mengawasi rage quit di game.", rarity: "COMMON" },
+                { nama: "Operator Respawn", instansi: "Dinas Respawn", gaji: "1 Spawn",
+                    deskripsi: "Mengoperasikan respawn player.", rarity: "COMMON" },
+                { nama: "Menteri Joystick Miring", instansi: "Kementerian Joystick", gaji: "1 Joystick",
+                    deskripsi: "Memimpin joystick yang miring.", rarity: "RARE" },
+                { nama: "Penjaga Skin Gratis", instansi: "Dinas Skin", gaji: "1 Skin",
+                    deskripsi: "Menjaga skin gratis di game.", rarity: "COMMON" },
+                { nama: "Auditor Misi Harian", instansi: "Badan Misi", gaji: "1 Misi",
+                    deskripsi: "Mengaudit misi harian yang tidak selesai.", rarity: "COMMON" },
+                { nama: "Direktur Loading Lama", instansi: "Kementerian Loading", gaji: "1 Loading",
+                    deskripsi: "Memimpin loading yang lama.", rarity: "RARE" },
+                { nama: "Operator Sinyal Merah", instansi: "Dinas Sinyal", gaji: "1 Sinyal",
+                    deskripsi: "Mengoperasikan sinyal merah.", rarity: "COMMON" },
+                { nama: "Menteri Ping Tinggi", instansi: "Kementerian Ping", gaji: "1 Ping",
+                    deskripsi: "Memimpin ping tinggi di game.", rarity: "RARE" },
+                { nama: "Direktur Tugas Kelompok", instansi: "Kementerian Tugas", gaji: "1 Tugas",
+                    deskripsi: "Memimpin tugas kelompok yang tidak pernah selesai.", rarity: "EPIC" },
+                { nama: "Pengawas Kantin Sekolah", instansi: "Badan Kantin", gaji: "1 Makanan",
+                    deskripsi: "Mengawasi kantin sekolah.", rarity: "COMMON" },
+                { nama: "Menteri Bangku Belakang", instansi: "Kementerian Bangku", gaji: "1 Bangku",
+                    deskripsi: "Memimpin bangku belakang di kelas.", rarity: "RARE" },
+                { nama: "Operator Bel Pulang", instansi: "Dinas Bel", gaji: "1 Bel",
+                    deskripsi: "Mengoperasikan bel pulang sekolah.", rarity: "COMMON" },
+                { nama: "Auditor PR Hilang", instansi: "Badan PR", gaji: "1 PR",
+                    deskripsi: "Mengaudit PR yang hilang.", rarity: "COMMON" },
+                { nama: "Penjaga Buku Coretan", instansi: "Dinas Buku", gaji: "1 Buku",
+                    deskripsi: "Menjaga buku coretan.", rarity: "COMMON" },
+                { nama: "Direktur Istirahat Tambahan", instansi: "Kementerian Istirahat", gaji: "1 Istirahat",
+                    deskripsi: "Memimpin istirahat tambahan.", rarity: "RARE" },
+                { nama: "Menteri Pulpen Pinjaman", instansi: "Kementerian Pulpen", gaji: "1 Pulpen",
+                    deskripsi: "Meminjamkan pulpen kepada semua orang.", rarity: "COMMON" },
+                { nama: "Pengawas Jam Kosong", instansi: "Badan Jam", gaji: "1 Jam",
+                    deskripsi: "Mengawasi jam kosong di sekolah.", rarity: "COMMON" },
+                { nama: "Operator Alasan Tidak Masuk", instansi: "Dinas Alasan", gaji: "1 Alasan",
+                    deskripsi: "Mengoperasikan alasan tidak masuk sekolah.", rarity: "COMMON" },
+                { nama: "Direktur Promo Berakhir", instansi: "Kementerian Promo", gaji: "1 Promo",
+                    deskripsi: "Memimpin promo yang sudah berakhir.", rarity: "RARE" },
+                { nama: "Menteri Cashback Tipis", instansi: "Kementerian Cashback", gaji: "1 Cashback",
+                    deskripsi: "Memimpin cashback yang tipis.", rarity: "COMMON" },
+                { nama: "Pengawas Saldo E-Wallet", instansi: "Badan E-Wallet", gaji: "1 Saldo",
+                    deskripsi: "Mengawasi saldo e-wallet yang menipis.", rarity: "COMMON" },
+                { nama: "Auditor Recehan Nasional", instansi: "Kementerian Recehan", gaji: "1 Receh",
+                    deskripsi: "Mengaudit recehan di seluruh negeri.", rarity: "EPIC" },
+                { nama: "Penjaga Voucher Diskon", instansi: "Dinas Voucher", gaji: "1 Voucher",
+                    deskripsi: "Menjaga voucher diskon.", rarity: "COMMON" },
+                { nama: "Direktur Nabung Besok", instansi: "Kementerian Nabung", gaji: "1 Nabung",
+                    deskripsi: "Memimpin nabung besok.", rarity: "RARE" },
+                { nama: "Menteri Cicilan Khayalan", instansi: "Kementerian Cicilan", gaji: "1 Cicilan",
+                    deskripsi: "Memimpin cicilan khayalan.", rarity: "EPIC" },
+                { nama: "Operator Keranjang Belanja", instansi: "Dinas Keranjang", gaji: "1 Keranjang",
+                    deskripsi: "Mengoperasikan keranjang belanja.", rarity: "COMMON" },
+                { nama: "Pengawas Harga Coret", instansi: "Badan Harga", gaji: "1 Coret",
+                    deskripsi: "Mengawasi harga coret di toko.", rarity: "COMMON" },
+                { nama: "Auditor Flash Sale", instansi: "Badan Flash Sale", gaji: "1 Flash",
+                    deskripsi: "Mengaudit flash sale.", rarity: "RARE" },
+                { nama: "Direktur Air Galon", instansi: "Kementerian Air", gaji: "1 Galon",
+                    deskripsi: "Memimpin urusan air galon.", rarity: "COMMON" },
+                { nama: "Menteri Sendal Masjid", instansi: "Kementerian Sendal", gaji: "1 Sendal",
+                    deskripsi: "Memimpin sendal masjid.", rarity: "COMMON" },
+                { nama: "Pengawas Ember Cadangan", instansi: "Badan Ember", gaji: "1 Ember",
+                    deskripsi: "Mengawasi ember cadangan.", rarity: "COMMON" },
+                { nama: "Operator Jemuran Nasional", instansi: "Dinas Jemuran", gaji: "1 Jemuran",
+                    deskripsi: "Mengoperasikan jemuran nasional.", rarity: "COMMON" },
+                { nama: "Penjaga Kardus Mi Instan", instansi: "Dinas Kardus", gaji: "1 Kardus",
+                    deskripsi: "Menjaga kardus mi instan.", rarity: "COMMON" },
+                { nama: "Direktur Tali Jemuran", instansi: "Kementerian Tali", gaji: "1 Tali",
+                    deskripsi: "Memimpin tali jemuran.", rarity: "COMMON" },
+                { nama: "Menteri Gelas Plastik", instansi: "Kementerian Gelas", gaji: "1 Gelas",
+                    deskripsi: "Memimpin gelas plastik.", rarity: "COMMON" },
+                { nama: "Pengawas Rak Sepatu", instansi: "Badan Rak", gaji: "1 Rak",
+                    deskripsi: "Mengawasi rak sepatu.", rarity: "COMMON" },
+                { nama: "Operator Kresek Premium", instansi: "Dinas Kresek", gaji: "1 Kresek",
+                    deskripsi: "Mengoperasikan kresek premium.", rarity: "COMMON" },
+                { nama: "Auditor Karet Gelang", instansi: "Badan Karet", gaji: "1 Karet",
+                    deskripsi: "Mengaudit karet gelang.", rarity: "COMMON" },
+                { nama: "Direktur Menatap Langit", instansi: "Kementerian Langit", gaji: "1 Langit",
+                    deskripsi: "Memimpin menatap langit.", rarity: "RARE" },
+                { nama: "Menteri Tatap Kosong", instansi: "Kementerian Tatap", gaji: "1 Tatap",
+                    deskripsi: "Memimpin tatapan kosong.", rarity: "RARE" },
+                { nama: "Pengawas Mimpi Siang", instansi: "Badan Mimpi", gaji: "1 Mimpi",
+                    deskripsi: "Mengawasi mimpi siang.", rarity: "COMMON" },
+                { nama: "Operator Hujan Mendadak", instansi: "Dinas Hujan", gaji: "1 Hujan",
+                    deskripsi: "Mengoperasikan hujan mendadak.", rarity: "COMMON" },
+                { nama: "Penjaga Awan Bentuk Naga", instansi: "Dinas Awan", gaji: "1 Awan",
+                    deskripsi: "Menjaga awan berbentuk naga.", rarity: "RARE" },
+                { nama: "Direktur Pintu Belakang", instansi: "Kementerian Pintu", gaji: "1 Pintu",
+                    deskripsi: "Memimpin pintu belakang.", rarity: "COMMON" },
+                { nama: "Menteri Kunci Cadangan", instansi: "Kementerian Kunci", gaji: "1 Kunci",
+                    deskripsi: "Memimpin kunci cadangan.", rarity: "COMMON" },
+                { nama: "Auditor Batu Kerikil", instansi: "Badan Batu", gaji: "1 Batu",
+                    deskripsi: "Mengaudit batu kerikil.", rarity: "COMMON" },
+                { nama: "Pengawas Debu Lemari", instansi: "Badan Debu", gaji: "1 Debu",
+                    deskripsi: "Mengawasi debu di lemari.", rarity: "COMMON" },
+                { nama: "Operator Senter Mati", instansi: "Dinas Senter", gaji: "1 Senter",
+                    deskripsi: "Mengoperasikan senter mati.", rarity: "COMMON" },
+                { nama: "Direktur Kementerian Rebahan", instansi: "Kementerian Rebahan", gaji: "1 Rebahan",
+                    deskripsi: "Memimpin kementerian rebahan.", rarity: "EPIC" },
+                { nama: "Menteri Produktivitas Semu", instansi: "Kementerian Produktivitas", gaji: "1 Produktivitas",
+                    deskripsi: "Memimpin produktivitas semu.", rarity: "RARE" },
+                { nama: "Pengawas Rencana Tidak Jadi", instansi: "Badan Rencana", gaji: "1 Rencana",
+                    deskripsi: "Mengawasi rencana yang tidak jadi.", rarity: "COMMON" },
+                { nama: "Auditor Keputusan Mendadak", instansi: "Badan Keputusan", gaji: "1 Keputusan",
+                    deskripsi: "Mengaudit keputusan mendadak.", rarity: "COMMON" },
+                { nama: "Operator Mood Harian", instansi: "Dinas Mood", gaji: "1 Mood",
+                    deskripsi: "Mengoperasikan mood harian.", rarity: "COMMON" },
+                { nama: "Penjaga Semangat Kerja", instansi: "Dinas Semangat", gaji: "1 Semangat",
+                    deskripsi: "Menjaga semangat kerja.", rarity: "COMMON" },
+                { nama: "Direktur Hari Senin", instansi: "Kementerian Senin", gaji: "1 Senin",
+                    deskripsi: "Memimpin hari Senin.", rarity: "LEGENDARY" },
+                { nama: "Menteri Hari Jumat", instansi: "Kementerian Jumat", gaji: "1 Jumat",
+                    deskripsi: "Memimpin hari Jumat.", rarity: "RARE" },
+                { nama: "Pengawas Hari Libur", instansi: "Badan Libur", gaji: "1 Libur",
+                    deskripsi: "Mengawasi hari libur.", rarity: "COMMON" },
+                { nama: "Operator Cuti Imajiner", instansi: "Dinas Cuti", gaji: "1 Cuti",
+                    deskripsi: "Mengoperasikan cuti imajiner.", rarity: "COMMON" },
+                { nama: "Direktur Tombol TV Hilang", instansi: "Kementerian Tombol", gaji: "1 Tombol",
+                    deskripsi: "Memimpin tombol TV yang hilang.", rarity: "COMMON" },
+                { nama: "Menteri Kulkas Dibuka Lagi", instansi: "Kementerian Kulkas", gaji: "1 Kulkas",
+                    deskripsi: "Memimpin kulkas yang dibuka lagi.", rarity: "COMMON" },
+                { nama: "Pengawas Charger Dekat Kasur", instansi: "Badan Charger", gaji: "1 Charger",
+                    deskripsi: "Mengawasi charger dekat kasur.", rarity: "COMMON" },
+                { nama: "Auditor Sendok Hilang", instansi: "Badan Sendok", gaji: "1 Sendok",
+                    deskripsi: "Mengaudit sendok yang hilang.", rarity: "COMMON" },
+                { nama: "Operator Tutup Botol", instansi: "Dinas Botol", gaji: "1 Botol",
+                    deskripsi: "Mengoperasikan tutup botol.", rarity: "COMMON" },
+                { nama: "Penjaga Gelas Retak", instansi: "Dinas Gelas", gaji: "1 Gelas",
+                    deskripsi: "Menjaga gelas retak.", rarity: "COMMON" },
+                { nama: "Direktur Kertas Buram", instansi: "Kementerian Kertas", gaji: "1 Kertas",
+                    deskripsi: "Memimpin kertas buram.", rarity: "COMMON" },
+                { nama: "Menteri Amplop Kosong", instansi: "Kementerian Amplop", gaji: "1 Amplop",
+                    deskripsi: "Memimpin amplop kosong.", rarity: "COMMON" },
+                { nama: "Pengawas Kwitansi Misterius", instansi: "Badan Kwitansi", gaji: "1 Kwitansi",
+                    deskripsi: "Mengawasi kwitansi misterius.", rarity: "COMMON" },
+                { nama: "Kepala Badan Urusan Yang Tidak Perlu", instansi: "Kementerian Urusan Tidak Perlu",
+                    gaji: "1 Tidak Perlu", deskripsi: "Memimpin urusan yang tidak perlu.", rarity: "LEGENDARY" }
+            ];
+
+            // Extra: Mythic jobs (Tidak Masuk Akal) — only a few special ones
+            const MYTHIC_JOBS = [
+                { nama: "Presiden Direktur Seluruh Kerjaan", instansi: "Kementerian Segala Kerjaan",
+                    gaji: "Semua Es Teh", deskripsi: "Memimpin seluruh kerjaan yang ada dan tidak ada.",
+                rarity: "MYTHIC" },
+                { nama: "Menteri Alam Semesta", instansi: "Kementerian Jagat Raya", gaji: "1 Planet",
+                    deskripsi: "Mengatur peredaran planet dan bintang.", rarity: "MYTHIC" },
+                { nama: "Direktur Waktu Sendiri", instansi: "Kementerian Waktu", gaji: "1 Jam",
+                    deskripsi: "Memutuskan kapan waktu berjalan dan berhenti.", rarity: "MYTHIC" },
+                { nama: "Kepala Badan Ketidakjelasan", instansi: "Kementerian Misteri", gaji: "1 Tanda Tanya",
+                    deskripsi: "Menjaga segala hal yang tidak jelas tetap tidak jelas.", rarity: "MYTHIC" },
+                { nama: "Menteri Segala Kemungkinan", instansi: "Kementerian Kemungkinan", gaji: "1 Peluang",
+                    deskripsi: "Mengatur semua kemungkinan yang mungkin terjadi.", rarity: "MYTHIC" }
+            ];
+
+            // Hall of Fame (absurd jobs)
+            const HALL_OF_FAME = [
+                { job: "Menteri Tombol TV Hilang", reason: "Karena tombol TV selalu hilang" },
+                { job: "Direktur Nunggu Diskon", reason: "Kesabaran level dewa" },
+                { job: "Kepala Badan Urusan Yang Tidak Perlu", reason: "Paling jujur" },
+                { job: "Menteri Es Teh Nasional", reason: "Es teh adalah hak asasi" },
+                { job: "Direktur Scroll Sampai Jam 2 Pagi", reason: "Anak kos sejati" },
+                { job: "Pengawas Charger 12 Persen", reason: "Kecemasan nasional" },
+                { job: "Menteri Uang Kembalian Nasional", reason: "Recehan adalah segalanya" },
+                { job: "Operator Loading Screen", reason: "Loading adalah hidup" }
+            ];
+
+            // ================================================================
+            //  STATE
+            // ================================================================
+            let currentUser = null;
+            let currentPage = 'berandaPage';
+            let isLoading = false;
+            let darkMode = false;
+            let history = [];
+            let jobHistory = [];
+            let totalCek = 0;
+            let easterEggCount = 0;
+            let currentJobResult = null;
+
+            // ================================================================
+            //  DOM
+            // ================================================================
+            const app = document.getElementById('app');
+            const loginPage = document.getElementById('loginPage');
+            const berandaPage = document.getElementById('berandaPage');
+            const riwayatPage = document.getElementById('riwayatPage');
+            const koleksiPage = document.getElementById('koleksiPage');
+            const statistikPage = document.getElementById('statistikPage');
+            const klarifikasiPage = document.getElementById('klarifikasiPage');
+            const settingsPage = document.getElementById('settingsPage');
+
+            const nameInput = document.getElementById('nameInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginLogo = document.getElementById('loginLogo');
+            const logoText = document.getElementById('logoText');
+            const greetingName = document.getElementById('greetingName');
+            const cariBtn = document.getElementById('cariBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const loadingText = document.getElementById('loadingText');
+            const hasilContainer = document.getElementById('hasilContainer');
+            const berandaContent = document.getElementById('berandaContent');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            const themeToggle = document.getElementById('themeToggle');
+            const resetNameBtn = document.getElementById('resetNameBtn');
+            const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+
+            // SK Modal
+            const skOverlay = document.getElementById('skOverlay');
+            const skClose = document.getElementById('skClose');
+            const skCloseBtn = document.getElementById('skCloseBtn');
+            const skPrintBtn = document.getElementById('skPrintBtn');
+            const skEditBtn = document.getElementById('skEditBtn');
+            const skEditArea = document.getElementById('skEditArea');
+            const skApplyEdit = document.getElementById('skApplyEdit');
+            const skNama = document.getElementById('skNama');
+            const skJabatan = document.getElementById('skJabatan');
+            const skDeskripsi = document.getElementById('skDeskripsi');
+            const skInstansi = document.getElementById('skInstansi');
+            const skGaji = document.getElementById('skGaji');
+            const skRarity = document.getElementById('skRarity');
+            const skNumber = document.getElementById('skNumber');
+            const skTanggal = document.getElementById('skTanggal');
+
+            const skEditNama = document.getElementById('skEditNama');
+            const skEditJabatan = document.getElementById('skEditJabatan');
+            const skEditDeskripsi = document.getElementById('skEditDeskripsi');
+            const skEditInstansi = document.getElementById('skEditInstansi');
+            const skEditGaji = document.getElementById('skEditGaji');
+            const skEditRarity = document.getElementById('skEditRarity');
+
+            // ================================================================
+            //  LOADING MESSAGES
+            // ================================================================
+            const loadingMessages = [
+                'Memeriksa database 51 juta pekerjaan...',
+                'Menghubungi HRD Alam Semesta...',
+                'Menghubungi Kementerian Rebahan...',
+                'Mencari pekerjaan yang tidak diperlukan...',
+                'Menunggu persetujuan Menteri Uang Kembalian...',
+                'Mengaktifkan mesin random generator...',
+                'Menyusun surat keputusan absurd...',
+                'Menghitung ulang 51 juta kerjaan...',
+                'Mengakses server khodam kerjaan...',
+                'Menunggu jawaban dari Departemen Kerjaan Aneh...'
+            ];
+
+            function getRandomLoadingMsg() {
+                return loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+            }
+
+            // ================================================================
+            //  HELPER FUNCTIONS
+            // ================================================================
+            function getRarityInfo(rarity) {
+                const map = {
+                    'COMMON': { label: 'Biasa', class: 'rarity-common', emoji: '⭐', color: '#6c757d' },
+                    'RARE': { label: 'Langka', class: 'rarity-rare', emoji: '🌟', color: '#007bff' },
+                    'EPIC': { label: 'Epic', class: 'rarity-epic', emoji: '✨', color: '#9b59b6' },
+                    'LEGENDARY': { label: 'Legendaris 💀', class: 'rarity-legendary', emoji: '👑', color: '#f5c842' },
+                    'MYTHIC': { label: 'Tidak Masuk Akal', class: 'rarity-mythic', emoji: '💀', color: '#ff6b6b' }
+                };
+                return map[rarity] || map['COMMON'];
+            }
+
+            function getRarityValue(rarity) {
+                const map = { 'COMMON': 0, 'RARE': 1, 'EPIC': 2, 'LEGENDARY': 3, 'MYTHIC': 4 };
+                return map[rarity] || 0;
+            }
+
+            function getRandomJob() {
+                // 5% chance mythic
+                if (Math.random() < 0.05) {
+                    return MYTHIC_JOBS[Math.floor(Math.random() * MYTHIC_JOBS.length)];
+                }
+                return KERJAAN_DB[Math.floor(Math.random() * KERJAAN_DB.length)];
+            }
+
+            function getDailyJob() {
+                const today = new Date();
+                const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+                const idx = seed % KERJAAN_DB.length;
+                return KERJAAN_DB[idx];
+            }
+
+            function formatDate(ts) {
+                const d = new Date(ts);
+                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit' });
+            }
+
+            function generateSKNumber() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                const rand = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+                return `SK-51JT-${y}-${m}${d}-${rand}`;
+            }
+
+            function getTanggalSK() {
+                const now = new Date();
+                const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September',
+                    'Oktober', 'November', 'Desember'
+                ];
+                return `Ditetapkan di Jakarta, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            }
+
+            // ================================================================
+            //  HISTORY MANAGEMENT
+            // ================================================================
+            function loadHistory() {
+                try {
+                    const data = localStorage.getItem('jobHistory');
+                    if (data) {
+                        history = JSON.parse(data);
+                    } else {
+                        history = [];
+                    }
+                } catch (e) {
+                    history = [];
+                }
+                // Also load total cek
+                try {
+                    const tc = localStorage.getItem('totalCek');
+                    if (tc) totalCek = parseInt(tc) || 0;
+                } catch (e) { totalCek = 0; }
+            }
+
+            function saveHistory() {
+                localStorage.setItem('jobHistory', JSON.stringify(history));
+                localStorage.setItem('totalCek', String(totalCek));
+            }
+
+            function addHistory(job, name) {
+                history.push({
+                    name: name,
+                    job: job.nama,
+                    instansi: job.instansi,
+                    gaji: job.gaji,
+                    deskripsi: job.deskripsi,
+                    rarity: job.rarity,
+                    timestamp: Date.now()
+                });
+                totalCek += 1;
+                saveHistory();
+                updateAllStats();
+            }
+
+            function resetHistory() {
+                if (confirm('Yakin mau reset semua riwayat? Data akan hilang.')) {
+                    history = [];
+                    totalCek = 0;
+                    saveHistory();
+                    updateAllStats();
+                    renderHistory();
+                    renderCollection();
+                    renderStatistics();
+                    showToast('Riwayat direset!', '🗑️');
+                }
+            }
+
+            // ================================================================
+            //  RENDER FUNCTIONS
+            // ================================================================
+            function renderHistory() {
+                const container = document.getElementById('historyList');
+                if (!history.length) {
+                    container.innerHTML = '<div class="empty-state">Belum ada riwayat. Cari kerjaan dulu!</div>';
+                    return;
+                }
+                const reversed = [...history].reverse();
+                let html = '';
+                reversed.forEach((item, idx) => {
+                    const rInfo = getRarityInfo(item.rarity);
+                    html += `
+                        <div class="history-item">
+                            <div>
+                                <div class="h-job">${item.job}</div>
+                                <div class="h-date">${formatDate(item.timestamp)}</div>
+                            </div>
+                            <span class="h-rarity" style="background:${rInfo.color};">${rInfo.emoji} ${rInfo.label}</span>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            function renderCollection() {
+                const rare = history.filter(h => h.rarity === 'RARE');
+                const epic = history.filter(h => h.rarity === 'EPIC');
+                const legendary = history.filter(h => h.rarity === 'LEGENDARY');
+                const mythic = history.filter(h => h.rarity === 'MYTHIC');
+
+                document.getElementById('rareCount').textContent = rare.length;
+                document.getElementById('epicCount').textContent = epic.length;
+                document.getElementById('legendaryCount').textContent = legendary.length;
+                document.getElementById('mythicCount').textContent = mythic.length;
+
+                document.getElementById('rareJobs').textContent = rare.length ? rare.map(h => h.job).slice(0, 2).join(
+                    ', ') + (rare.length > 2 ? '...' : '') : '-';
+                document.getElementById('epicJobs').textContent = epic.length ? epic.map(h => h.job).slice(0, 2).join(
+                    ', ') + (epic.length > 2 ? '...' : '') : '-';
+                document.getElementById('legendaryJobs').textContent = legendary.length ? legendary.map(h => h.job).slice(0,
+                    2).join(', ') + (legendary.length > 2 ? '...' : '') : '-';
+                document.getElementById('mythicJobs').textContent = mythic.length ? mythic.map(h => h.job).slice(0, 2)
+                    .join(', ') + (mythic.length > 2 ? '...' : '') : '-';
+
+                // Hall of Fame
+                const hofContainer = document.getElementById('hallOfFame');
+                let hofHtml = '';
+                HALL_OF_FAME.forEach((item, idx) => {
+                    hofHtml += `
+                        <div class="hof-item">
+                            <span class="hof-rank">#${idx + 1}</span>
+                            <span class="hof-job">${item.job}</span>
+                            <span class="hof-reason">— ${item.reason}</span>
+                        </div>
+                    `;
+                });
+                hofContainer.innerHTML = hofHtml;
+            }
+
+            function renderStatistics() {
+                const unique = new Set(history.map(h => h.job));
+                const rare = history.filter(h => h.rarity === 'RARE');
+                const epic = history.filter(h => h.rarity === 'EPIC');
+                const legendary = history.filter(h => h.rarity === 'LEGENDARY');
+                const mythic = history.filter(h => h.rarity === 'MYTHIC');
+
+                document.getElementById('totalCek').textContent = totalCek;
+                document.getElementById('unikCount').textContent = unique.size;
+                document.getElementById('rareTotal').textContent = rare.length;
+                document.getElementById('epicTotal').textContent = epic.length;
+                document.getElementById('legendaryTotal').textContent = legendary.length;
+                document.getElementById('mythicTotal').textContent = mythic.length;
+
+                // Daily job
+                const daily = getDailyJob();
+                document.getElementById('dailyJob').textContent = daily.nama;
+                document.getElementById('dailyJobDesc').textContent = `${daily.instansi} · ${daily.gaji}`;
+
+                // Manfaat
+                const manfaatList = ['Belum Ditemukan', 'Membuat Orang Tersenyum', 'Mengisi Waktu Luang',
+                    'Menambah Koleksi Screenshot', 'Membuat Teman Bertanya', 'Mengurangi Keseriusan Hidup'
+                ];
+                const manfaat = manfaatList[totalCek % manfaatList.length];
+                document.getElementById('manfaatText').textContent = manfaat + ' 😭';
+            }
+
+            function updateAllStats() {
+                renderHistory();
+                renderCollection();
+                renderStatistics();
+            }
+
+            // ================================================================
+            //  TOAST NOTIFICATION
+            // ================================================================
+            function showToast(msg, icon = '💼') {
+                // Simple toast using alert for now (or we can make a better one)
+                // Just use a simple alert since it's a small app
+                // Actually let's use a nicer approach
+                const existing = document.querySelector('.toast-notif');
+                if (existing) existing.remove();
+                const toast = document.createElement('div');
+                toast.className = 'toast-notif';
+                toast.style.cssText = `
+                    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+                    background: #1e1e1e; color: #fff; padding: 10px 24px;
+                    border-radius: 40px; font-size: 14px; font-weight: 600;
+                    z-index: 99999; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+                    animation: fadeIn 0.3s ease; max-width: 90%; text-align: center;
+                    font-family: 'Inter', sans-serif;
+                `;
+                if (document.body.classList.contains('dark')) {
+                    toast.style.background = '#2a2a2a';
+                    toast.style.color = '#f5c842';
+                }
+                toast.innerHTML = `${icon} ${msg}`;
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.3s';
+                    setTimeout(() => toast.remove(), 400);
+                }, 2200);
+            }
+
+            // ================================================================
+            //  SK MODAL
+            // ================================================================
+            function openSK(job, name) {
+                currentJobResult = job;
+                const rInfo = getRarityInfo(job.rarity);
+
+                skNama.textContent = name || currentUser || 'User';
+                skJabatan.textContent = job.nama;
+                skDeskripsi.textContent = job.deskripsi;
+                skInstansi.textContent = job.instansi;
+                skGaji.textContent = job.gaji;
+                skRarity.textContent = `${rInfo.emoji} ${rInfo.label}`;
+                skRarity.style.color = rInfo.color;
+                skNumber.textContent = generateSKNumber();
+                skTanggal.textContent = getTanggalSK();
+
+                // Set edit fields
+                skEditNama.value = name || currentUser || 'User';
+                skEditJabatan.value = job.nama;
+                skEditDeskripsi.value = job.deskripsi;
+                skEditInstansi.value = job.instansi;
+                skEditGaji.value = job.gaji;
+                skEditRarity.value = rInfo.label;
+
+                skEditArea.style.display = 'none';
+                skOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSK() {
+                skOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            skClose.addEventListener('click', closeSK);
+            skCloseBtn.addEventListener('click', closeSK);
+            skOverlay.addEventListener('click', (e) => {
+                if (e.target === skOverlay) closeSK();
+            });
+
+            skEditBtn.addEventListener('click', () => {
+                const isVisible = skEditArea.style.display !== 'none';
+                skEditArea.style.display = isVisible ? 'none' : 'block';
+                skEditBtn.textContent = isVisible ? '✏️ Edit Teks' : '✏️ Sembunyikan Edit';
+            });
+
+            skApplyEdit.addEventListener('click', () => {
+                const nama = skEditNama.value.trim() || 'User';
+                const jabatan = skEditJabatan.value.trim() || 'Jabatan';
+                const deskripsi = skEditDeskripsi.value.trim() || '-';
+                const instansi = skEditInstansi.value.trim() || '-';
+                const gaji = skEditGaji.value.trim() || '-';
+                const rarity = skEditRarity.value.trim() || 'Biasa';
+
+                skNama.textContent = nama;
+                skJabatan.textContent = jabatan;
+                skDeskripsi.textContent = deskripsi;
+                skInstansi.textContent = instansi;
+                skGaji.textContent = gaji;
+                skRarity.textContent = `⭐ ${rarity}`;
+                skRarity.style.color = '#f5c842';
+
+                showToast('SK berhasil diperbarui!', '📜');
+                skEditArea.style.display = 'none';
+                skEditBtn.textContent = '✏️ Edit Teks';
+            });
+
+            skPrintBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            // ================================================================
+            //  EASTER EGG: Klik logo 10x
+            // ================================================================
+            function handleEasterEgg() {
+                easterEggCount += 1;
+                if (easterEggCount === 10) {
+                    easterEggCount = 0;
+                    // Show mythic job
+                    const mythicJob = MYTHIC_JOBS[0];
+                    if (currentUser) {
+                        openSK(mythicJob, currentUser);
+                        showToast('🎉 SELAMAT! Anda dipromosikan menjadi Presiden Direktur Seluruh Kerjaan!', '👑');
+                    } else {
+                        showToast('🎉 Selamat! Anda menemukan easter egg!', '🥚');
+                    }
+                }
+            }
+
+            loginLogo.addEventListener('click', handleEasterEgg);
+            logoText.addEventListener('click', handleEasterEgg);
+
+            // ================================================================
+            //  NAVIGASI
+            // ================================================================
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const target = document.getElementById(pageId);
+                if (target) target.classList.add('active');
+                currentPage = pageId;
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.dataset.page === pageId);
+                });
+                if (pageId === 'berandaPage' && currentUser) {
+                    greetingName.textContent = `👤 ${currentUser}`;
+                }
+                // Refresh content when navigating
+                if (pageId === 'riwayatPage') renderHistory();
+                if (pageId === 'koleksiPage') renderCollection();
+                if (pageId === 'statistikPage') renderStatistics();
+            }
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    if (page === 'berandaPage' && !currentUser) {
+                        loginPage.classList.add('active');
+                        berandaPage.classList.remove('active');
+                        navItems.forEach(i => i.classList.remove('active'));
+                        document.querySelector('.nav-item[data-page="berandaPage"]')?.classList.add('active');
+                        return;
+                    }
+                    showPage(page);
+                });
+            });
+
+            // ================================================================
+            //  LOGIN
+            // ================================================================
+            function handleLogin() {
+                const name = nameInput.value.trim();
+                if (!name) {
+                    nameInput.style.borderColor = '#d43f3f';
+                    setTimeout(() => nameInput.style.borderColor = '', 800);
+                    return;
+                }
+                currentUser = name;
+                localStorage.setItem('userName', name);
+                loginPage.classList.remove('active');
+                berandaPage.classList.add('active');
+                greetingName.textContent = `👤 ${name}`;
+                showPage('berandaPage');
+                hasilContainer.style.display = 'none';
+                berandaContent.style.display = 'flex';
+                document.querySelector('.nav-item[data-page="berandaPage"]')?.classList.add('active');
+                loadHistory();
+                updateAllStats();
+                showToast(`Selamat datang, ${name}!`, '👋');
+            }
+
+            loginBtn.addEventListener('click', handleLogin);
+            nameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleLogin();
+            });
+
+            const savedName = localStorage.getItem('userName');
+            if (savedName) {
+                currentUser = savedName;
+                loginPage.classList.remove('active');
+                berandaPage.classList.add('active');
+                greetingName.textContent = `👤 ${savedName}`;
+                showPage('berandaPage');
+                document.querySelector('.nav-item[data-page="berandaPage"]')?.classList.add('active');
+                loadHistory();
+                updateAllStats();
+            }
+
+            // ================================================================
+            //  CARI KERJAAN
+            // ================================================================
+            function cariKerjaan() {
+                if (isLoading) return;
+                if (!currentUser) {
+                    loginPage.classList.add('active');
+                    berandaPage.classList.remove('active');
+                    navItems.forEach(i => i.classList.remove('active'));
+                    return;
+                }
+
+                isLoading = true;
+                cariBtn.classList.add('loading');
+                cariBtn.textContent = '🔍 Mencari...';
+                berandaContent.style.display = 'none';
+                hasilContainer.style.display = 'none';
+                loadingOverlay.classList.add('active');
+                loadingText.textContent = getRandomLoadingMsg();
+
+                let msgInterval = setInterval(() => {
+                    loadingText.textContent = getRandomLoadingMsg();
+                }, 1000);
+
+                const durasi = 2500 + Math.random() * 1500;
+                setTimeout(() => {
+                    clearInterval(msgInterval);
+                    loadingOverlay.classList.remove('active');
+                    cariBtn.classList.remove('loading');
+                    cariBtn.textContent = 'CARI KERJAAN SAYA';
+
+                    const kerjaan = getRandomJob();
+                    currentJobResult = kerjaan;
+                    const rInfo = getRarityInfo(kerjaan.rarity);
+
+                    // Add to history
+                    addHistory(kerjaan, currentUser);
+
+                    const html = `
+                        <div class="hasil-card">
+                            <div class="nama">👤 ${currentUser}</div>
+                            <div style="font-size:13px; color:#888; margin-bottom:4px;">Berdasarkan pencarian di database 51 juta pekerjaan,</div>
+                            <div style="font-size:13px; color:#888; margin-bottom:10px;">Anda diterima sebagai:</div>
+                            <div class="value kerjaan">${kerjaan.nama}</div>
+                            <div class="label">📄 Deskripsi</div>
+                            <div class="value" style="font-weight:400;">${kerjaan.deskripsi}</div>
+                            <div class="label">🏢 Instansi</div>
+                            <div class="value">${kerjaan.instansi}</div>
+                            <div class="label">💰 Gaji</div>
+                            <div class="value">${kerjaan.gaji}</div>
+                            <div style="margin-top:12px;">
+                                <span class="rarity ${rInfo.class}">${rInfo.emoji} ${rInfo.label}</span>
+                            </div>
+                            <div style="margin-top:12px; font-size:12px; color:#aaa; text-align:center; border-top:1px solid #eee; padding-top:10px;">
+                                📸 Screenshot & bagikan ke temanmu!
+                            </div>
+                        </div>
+                        <div class="hasil-actions">
+                            <button class="btn-outline" id="cariLagiBtn">🔄 Cari Lagi</button>
+                            <button class="btn-outline share" id="shareBtn">📤 Bagikan</button>
+                            <button class="btn-outline sk-btn" id="skBtn">📜 CETAK SK</button>
+                        </div>
+                    `;
+                    hasilContainer.innerHTML = html;
+                    hasilContainer.style.display = 'block';
+                    berandaContent.style.display = 'none';
+                    isLoading = false;
+
+                    // Update stats after adding history
+                    updateAllStats();
+
+                    document.getElementById('cariLagiBtn').addEventListener('click', () => {
+                        hasilContainer.style.display = 'none';
+                        berandaContent.style.display = 'flex';
+                        cariKerjaan();
+                    });
+
+                    document.getElementById('shareBtn').addEventListener('click', () => {
+                        const shareText =
+                            `💼 CEK 51 JUTA KERJA™\n\n👤 Nama: ${currentUser}\n💼 Pekerjaan Anda: ${kerjaan.nama}\n📄 Deskripsi: ${kerjaan.deskripsi}\n🏢 Instansi: ${kerjaan.instansi}\n💰 Gaji: ${kerjaan.gaji}\n⭐ Kelangkaan: ${rInfo.label}\n\n"51 Juta Kerjaan. Tidak Satu Pun Dibutuhkan." 💼🗿`;
+                        if (navigator.share) {
+                            navigator.share({
+                                title: 'CEK 51 JUTA KERJA™',
+                                text: shareText,
+                            }).catch(() => {});
+                        } else {
+                            navigator.clipboard.writeText(shareText).then(() => {
+                                showToast('📋 Teks hasil kerjaan telah disalin! Bagikan ke temanmu.', '📋');
+                            }).catch(() => {
+                                prompt('Salin teks ini:', shareText);
+                            });
+                        }
+                    });
+
+                    document.getElementById('skBtn').addEventListener('click', () => {
+                        openSK(kerjaan, currentUser);
+                    });
+
+                    // Auto show SK for legendary or mythic (optional)
+                    if (kerjaan.rarity === 'LEGENDARY' || kerjaan.rarity === 'MYTHIC') {
+                        setTimeout(() => {
+                            if (confirm(`🎉 Selamat! Anda mendapatkan kerjaan ${rInfo.label}!\nCetak SK sekarang?`)) {
+                                openSK(kerjaan, currentUser);
+                            }
+                        }, 500);
+                    }
+
+                }, durasi);
+            }
+
+            cariBtn.addEventListener('click', cariKerjaan);
+
+            // ================================================================
+            //  SETTINGS
+            // ================================================================
+            function toggleTheme() {
+                darkMode = !darkMode;
+                document.body.classList.toggle('dark', darkMode);
+                themeToggle.classList.toggle('active', darkMode);
+                localStorage.setItem('darkMode', darkMode ? 'true' : 'false');
+            }
+
+            themeToggle.addEventListener('click', toggleTheme);
+
+            const savedTheme = localStorage.getItem('darkMode');
+            if (savedTheme === 'true') {
+                darkMode = true;
+                document.body.classList.add('dark');
+                themeToggle.classList.add('active');
+            }
+
+            resetNameBtn.addEventListener('click', () => {
+                if (confirm('Reset nama? Anda akan kembali ke halaman login.')) {
+                    localStorage.removeItem('userName');
+                    currentUser = null;
+                    loginPage.classList.add('active');
+                    berandaPage.classList.remove('active');
+                    navItems.forEach(i => i.classList.remove('active'));
+                    document.querySelector('.nav-item[data-page="berandaPage"]')?.classList.add('active');
+                    nameInput.value = '';
+                    hasilContainer.style.display = 'none';
+                    berandaContent.style.display = 'flex';
+                    greetingName.textContent = '👤 ';
+                    showToast('Nama direset!', '🔄');
+                }
+            });
+
+            resetHistoryBtn.addEventListener('click', resetHistory);
+
+            // ================================================================
+            //  KEYBOARD SHORTCUTS
+            // ================================================================
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.target === nameInput) {
+                    handleLogin();
+                }
+                if (e.key === 'Enter' && document.activeElement === cariBtn) {
+                    cariKerjaan();
+                }
+                if (e.key === 'Escape') {
+                    if (skOverlay.classList.contains('active')) {
+                        closeSK();
+                    }
+                }
+            });
+
+            // ================================================================
+            //  INIT
+            // ================================================================
+            console.log('💼 CEK 51 JUTA KERJA™ — by Hari Senin App');
+            console.log('📦 Sistem Cek Khodam versi kerjaan absurd siap!');
+            console.log('🎯 Fitur: Riwayat, Koleksi, Statistik, SK, Easter Egg');
+            console.log('🦅 Klik logo 10x untuk easter egg!');
+
+            // Load initial data
+            loadHistory();
+            if (currentUser) {
+                updateAllStats();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
